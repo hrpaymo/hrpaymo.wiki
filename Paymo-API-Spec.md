@@ -133,14 +133,19 @@ Login response needs to return the userId of the logged-in information
 
   OR
 
-  * **Code:** 422 UNPROCESSABLE ENTRY <br />
-    **Content:** `{ error : "Insufficient funds." }` | `{ error : "Invalid user." }` | `{ error : "Improper format." }`
+  * **Code:** 500 SERVER ERROR <br />
+    **Content:** `{ error : "server error" }`
+
+  OR
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ error : "user not found" }`
 
 * **Sample Call:**
 
   <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
 
-`todo`
+_todo_
 
 * **Notes:**
 
