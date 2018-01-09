@@ -7,13 +7,10 @@ TODO after authentication strategy complete
 
 * **URL**
 
-  <_The URL Structure (path only, no root url)_>
-
+ /pay
 * **Method:**
   
-  <_The request type_>
-
-  `GET` | `POST` | `DELETE` | `PUT`
+`POST`
   
 *  **URL Params**
 
