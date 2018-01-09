@@ -1,43 +1,41 @@
+For all apis: TODO: Figure out what authentication keys will be sent with all requests per Passport authentication strategy.
+
 ##Sign-up and Login
 TODO after authentication strategy complete
+Login response needs to return the userId of the logged-in information
 
 **Pay Endpoint**
 ----
   <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
 
 * **URL**
-
- /pay
+   /pay
 * **Method:**
   
-`POST`
+   `POST`
   
 *  **URL Params**
-
-   <_If URL params exist, specify them in accordance with name mentioned in URL section. Separate into optional and required. Document data constraints._> 
-
-   **Required:**
- 
-   `id=[integer]`
-
-   **Optional:**
- 
-   `photo_id=[alphanumeric]`
+   None. 
 
 * **Data Params**
 
   <_If making a post request, what should the body payload look like? URL Params rules apply here too._>
 
-* **Success Response:**
-  
-  <_What should the status code be on success and is there any returned data? This is useful when people need to to know what their callbacks should expect!_>
+   **Required:**
+ 
+   `payerId=[number]`
+   `payeeUsername=[string]`
+   `amount=[number]`
 
-  * **Code:** 200 <br />
-    **Content:** `{ id : 12 }`
+   **Optional:**
+   `note=[string]` -client should restrict to X characters [TODO: match venmo]. Field must be properly escaped.
+
+* **Success Response:**
+
+  * **Code:** 201 <br />
+    **Content:** `{ balance : 12.34 }`
  
 * **Error Response:**
-
-  <_Most endpoints will have many ways they can fail. From unauthorized access, to wrongful parameters etc. All of those should be liste d here. It might seem repetitive, but it helps prevent assumptions from being made where they should be._>
 
   * **Code:** 401 UNAUTHORIZED <br />
     **Content:** `{ error : "Log in" }`
@@ -45,11 +43,188 @@ TODO after authentication strategy complete
   OR
 
   * **Code:** 422 UNPROCESSABLE ENTRY <br />
-    **Content:** `{ error : "Email Invalid" }`
+    **Content:** `{ error : "Insufficient funds." }` | `{ error : "Invalid user." }` | `{ error : "Improper format." }`
 
 * **Sample Call:**
 
   <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
+
+* **Notes:**
+
+  <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+
+**Profile Endpoint**
+----
+  <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
+
+* **URL**
+   /profile
+
+* **Method:**
+  
+   `GET` 
+
+   note: when profile updates allowed, consider `PUT` 
+  
+*  **URL Params**
+   `userId=[number]` 
+
+* **Data Params**
+
+  None.
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ userId='12345', avatar: TBD , balance : 12.34, firstName: 'John', lastName: 'Smith', username: 'johnny-dog'}`
+ 
+   TODO: Find the best way to send images to the front-end. 
+
+* **Error Response:**
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ error : "Log in" }`
+
+  OR
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error : "No user" }`
+
+* **Sample Call:**
+
+  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
+
+* **Notes:**
+
+  - Discussion of strategy around including the balance as part of the profile endpoint and/or a separate broken-out endpoint for more-frequent polling. 
+
+
+**Balance Endpoint**
+----
+  <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
+
+* **URL**
+   /balance
+* **Method:**
+  
+   `GET` 
+ 
+*  **URL Params**
+   `userId=[number]` 
+
+* **Data Params**
+  None.
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ balance : 12.34, userId='12345'}`
+ 
+ TODO: Find the best way to send images to the front-end. 
+
+* **Error Response:**
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ error : "Log in" }`
+
+  OR
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ error : "Insufficient funds." }` | `{ error : "Invalid user." }` | `{ error : "Improper format." }`
+
+* **Sample Call:**
+
+  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
+
+* **Notes:**
+
+  <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+
+** Global Feed Endpoint **
+----
+  <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
+
+* **URL**
+   /feed/global
+* **Method:**
+  
+   `GET` 
+ 
+*  **URL Params**
+* **Data Params**
+   {limit: 25} - default is 25
+
+  TODO Later: Spec out handling pagination
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ balance : 12.34, userId='12345'}`
+ 
+ TODO: Find the best way to send images to the front-end. 
+
+* **Error Response:**
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ error : "Log in" }`
+
+  * **Code:** 500 INTERNAL SERVER ERROR <br />
+    **Content:** `{ error :"server error" }`
+
+* **Sample Call:**
+
+  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
+
+* **Notes:**
+
+  <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+
+** User Feed Endpoint **
+----
+  <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
+
+* **URL**
+   /feed/user
+* **Method:**
+   `GET` 
+*  **URL Params**
+
+   {userId: '12435'}
+
+* **Data Params**
+
+   {limit: 25} - default is 25
+
+  TODO Later: Spec out handling pagination
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ balance : 12.34, userId='12345'}`
+ 
+ TODO: Find the best way to send images to the front-end. 
+
+* **Error Response:**
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ error : "Log in" }`
+
+  * **Code:** 500 INTERNAL SERVER ERROR <br />
+    **Content:** `{ error :"server error" }`
+
+* **Sample Call:**
+
+  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
 
 * **Notes:**
 
