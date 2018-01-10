@@ -10,13 +10,8 @@ _Alternatives considered_:
 - Mocha and Postgres: http://dyashkir.com/2014-03-27-Postgres-and-Nodejs-Setup-setup-for-testing-with-Mocha.html
  - See good example tests: chatterbox server repo
 
-## Front-end testing
-- Recommendation from HR: https://facebook.github.io/jest/docs/en/tutorial-react.html 
-
-## Backend unit testing
-Supertest + Mocha + chai (backend)
-## Front-end testing
-Jest for React
+## Front-end Unite testing
+- Recommendation from HR: [Jest](https://facebook.github.io/jest/docs/en/tutorial-react.html)
 
 ## Code coverage
 Coveralls
@@ -24,5 +19,6 @@ Coveralls
 ## End-to-end testing
 Protractor (Angular)
 Casper
+
 ## Cloud testing
 Sauce Labs
