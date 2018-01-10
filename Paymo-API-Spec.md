@@ -23,12 +23,12 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
 * **Error Response:**
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error : "Invalid password" }`
+    **Content:** `{ error : "Invalid password" }` | `{ error : "Invalid user." }`
 
   OR
 
   * **Code:** 422 UNPROCESSABLE ENTRY <br />
-    **Content:** `{ error : "Invalid user." }` | `{ error : "Improper format." }`
+    **Content:** `{ error : "Improper format." }`
 
 * **Sample Call:**
 
