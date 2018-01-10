@@ -1,8 +1,46 @@
 For all apis: TODO: Figure out what authentication keys will be sent with all requests per Passport authentication strategy.
 
 ##Sign-up and Login
-TODO after authentication strategy complete
-Login response needs to return the userId of the logged-in information
+* Login Endpoint**
+----
+* **URL**
+   /login
+* **Method:**
+   `GET`
+*  **URL Params**
+   None. 
+* **Data Params**
+<_If making a post request, what should the body payload look like? URL Params rules apply here too._>
+  **Required:**
+`username=[string]`
+`password=[string]`(in plain text for MVP)
+ 
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ userid : 1234 }`
+ 
+* **Error Response:**
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ error : "Invalid password" }`
+
+  OR
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ error : "Invalid user." }` | `{ error : "Improper format." }`
+
+* **Sample Call:**
+
+  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
+
+* **Notes:**
+
+  <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+
+
 
 **Pay Endpoint**
 ----
