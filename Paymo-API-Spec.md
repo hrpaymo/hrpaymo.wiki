@@ -1,6 +1,54 @@
 For all apis: TODO: Figure out what authentication keys will be sent with all requests per Passport authentication strategy.
 
 ##Sign-up and Login
+* Signup Endpoint**
+----
+* **URL**
+   /signup
+* **Method:**
+   `POST`
+*  **URL Params**
+   None. 
+* **Data Params**
+<_If making a post request, what should the body payload look like? URL Params rules apply here too._>
+  **Required:**
+`username=[string]`
+`password=[string]`(in plain text for MVP)
+`firstName=[string]`
+`lastName=[string]`
+`email=[string]`
+`phone=[string]`
+  **Optional:**
+`avatarUrl=[string]`
+ 
+* **Success Response:**
+
+  * **Code:** 201 <br />
+    **Content:** `{ userid : 1234 }`
+ 
+* **Error Response:**
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ error : "Username must be unique." }` | `{ error : "Email must be unique." }` |`{ error : "Phone number must be unique." }`
+
+  OR
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ error : "Improper format." }`
+
+* **Sample Call:**
+
+  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
+
+* **Notes:**
+
+  <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+
+
+
+
 * Login Endpoint**
 ----
 * **URL**
@@ -27,7 +75,7 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
 
   OR
 
-  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+  * **Code:** 400 BAD REQUEST <br />
     **Content:** `{ error : "Improper format." }`
 
 * **Sample Call:**
@@ -81,7 +129,12 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
   OR
 
   * **Code:** 422 UNPROCESSABLE ENTRY <br />
-    **Content:** `{ error : "Insufficient funds." }` | `{ error : "Invalid user." }` | `{ error : "Improper format." }`
+    **Content:** `{ error : "Insufficient funds." }` | `{ error : "Invalid userId." }`
+
+  OR
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ error : "Improper format." }`
 
 * **Sample Call:**
 
@@ -116,7 +169,7 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ userId='12345', avatar: TBD , balance : 12.34, firstName: 'John', lastName: 'Smith', username: 'johnny-dog'}`
+    **Content:** `{ userId='12345', avatarUrl: 'https://...' , balance : 12.34, firstName: 'John', lastName: 'Smith', username: 'johnny-dog'}`
  
    TODO: Find the best way to send images to the front-end. 
 
