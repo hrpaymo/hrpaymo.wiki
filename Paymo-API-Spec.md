@@ -129,7 +129,7 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
   OR
 
   * **Code:** 422 UNPROCESSABLE ENTRY <br />
-    **Content:** `{ error : "Insufficient funds." }` | `{ error : "Invalid userId." }`
+    **Content:** `{ error : "Insufficient funds." }` | `{ error : "Invalid payee ID." }`
 
   OR
 
