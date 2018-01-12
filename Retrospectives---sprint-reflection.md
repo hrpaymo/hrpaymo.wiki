@@ -12,3 +12,17 @@
 
 Next steps: 
 - Work on making the note-taking more even-handed
+
+# 1/11/17
+
+### good to go ###
+- = shout-out to josh for onboarding us onto postgres -cg
+- = shout-out to ginger for contributions -jk
+- = cool to see transactions in the database - excited to see mvp features -cg
+ 
+### to improve ### 
+- = overscoped a bit. Postgres took longer than anticipated - jk
+- = any time-management skills to work on? -jk
+
+Next steps: 
+- = work on some time-boxing during day to see if we can make more progress in a day -jk
