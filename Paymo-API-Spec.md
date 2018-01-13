@@ -1,7 +1,37 @@
 For all apis: TODO: Figure out what authentication keys will be sent with all requests per Passport authentication strategy.
+----
+* **Usernames Endpoint**
+----
+* **URL**
+   /usernames
+* **Method:**
+   `GET`
+*  **URL Params**
+   None. 
+* **Data Params**
+   None.
+* **Success Response:**
 
-##Sign-up and Login
-* Signup Endpoint**
+  * **Code:** 200 <br />
+    **Content:** `{ usernames : [username1, username2] }`
+ 
+* **Error Response:**
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ error : "Improper format." }`
+
+* **Sample Call:**
+
+  <_Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable._> 
+
+`todo`
+
+* **Notes:**
+
+  <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
+
+----
+* **Signup Endpoint**
 ----
 * **URL**
    /signup
@@ -48,8 +78,8 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
 
 
 
-
-* Login Endpoint**
+----
+* **Login Endpoint**
 ----
 * **URL**
    /login
@@ -89,7 +119,7 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
   <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
 
 
-
+----
 **Pay Endpoint**
 ----
   <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
@@ -145,7 +175,7 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
 * **Notes:**
 
   <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
-
+----
 **Profile Endpoint**
 ----
   <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
@@ -193,7 +223,7 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
 
   - Discussion of strategy around including the balance as part of the profile endpoint and/or a separate broken-out endpoint for more-frequent polling. 
 
-
+----
 **Balance Endpoint**
 ----
   <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
@@ -241,7 +271,7 @@ _todo_
 * **Notes:**
 
   <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
-
+----
 ** Global Feed Endpoint **
 ----
   <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
@@ -282,7 +312,7 @@ _todo_
 * **Notes:**
 
   <_This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here._> 
-
+----
 ** User Feed Endpoint **
 ----
   <_Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple)._>
