@@ -9,7 +9,8 @@ For all apis: TODO: Figure out what authentication keys will be sent with all re
 *  **URL Params**
    None. 
 * **Data Params**
-   None.
+     **Required:**
+     `userId=[number]`
 * **Success Response:**
 
   * **Code:** 200 <br />
